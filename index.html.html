@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Nisrina</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Caveat & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            handwriting: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            plum: {
+              950: '#110612',
+              900: '#1d0b1f',
+              800: '#2f1232',
+              700: '#471b4b',
+            },
+            rosegold: {
+              100: '#fff2ef',
+              200: '#f7d6d0',
+              300: '#eeb7ae',
+              400: '#e29589',
+              500: '#d17366',
+              600: '#b55649',
+            },
+            champagne: {
+              200: '#f9e8c9',
+              300: '#f3d49b',
+              400: '#e5b96c',
+              500: '#cfa04c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top center, #331336 0%, #1d0b1f 48%, #110612 100%);
+      color: #fdf2f4;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(38, 14, 41, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(238, 183, 174, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    .text-gradient-rosegold {
+      background: linear-gradient(135deg, #fff6f2 0%, #f7d6d0 45%, #e5b96c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .leather-cover {
+      background:
+        radial-gradient(circle at 25% 18%, rgba(255, 224, 178, 0.14) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 5px),
+        linear-gradient(145deg, #581529 0%, #3a0b1a 52%, #22050f 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 232, 185, 0.35),
+        inset -10px 0 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .scrapbook-page {
+      background:
+        radial-gradient(circle at top right, rgba(229, 185, 108, 0.14) 0%, transparent 42%),
+        linear-gradient(180deg, #fffcf7 0%, #fbf3e6 55%, #f5e8d5 100%);
+      color: #261224;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.68),
+        0 2px 0 rgba(255, 255, 255, 0.85) inset;
+    }
+
+    .book-spine-crease {
+      background: linear-gradient(
+        90deg,
+        rgba(38, 12, 36, 0.16) 0%,
+        rgba(38, 12, 36, 0.04) 35%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(38, 12, 36, 0.04) 65%,
+        rgba(38, 12, 36, 0.16) 100%
+      );
+    }
+
+    .washi-tape {
+      background: linear-gradient(90deg, rgba(243, 212, 155, 0.78), rgba(226, 149, 137, 0.72));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(2px);
+    }
+
+    @keyframes pageTurnIn {
+      0% {
+        opacity: 0;
+        transform: translateX(18px) rotateY(8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) rotateY(0deg);
+      }
+    }
+    .animate-page-turn {
+      animation: pageTurnIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    @keyframes unlockSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-25deg) scale(1.15); }
+      100% { transform: rotate(90deg) scale(1.25); opacity: 0; }
+    }
+    .animate-unlock {
+      animation: unlockSpin 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+      25% { transform: translateX(-50%) scale(1.06, 0.96) rotate(2deg); opacity: 0.92; }
+      50% { transform: translateX(-50%) scale(0.95, 1.05) rotate(-1deg); opacity: 1; }
+      75% { transform: translateX(-50%) scale(1.04, 0.98) rotate(3deg); opacity: 0.95; }
+    }
+
+    .candle-flame {
+      animation: flicker 1.6s infinite ease-in-out;
+      box-shadow: 0 0 18px 6px rgba(255, 190, 90, 0.65), 0 0 36px 12px rgba(255, 120, 60, 0.35);
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.85; }
+      100% { transform: translate(-50%, -45px) scale(1.8); opacity: 0; }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    .card-transition {
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-card {
+      background: linear-gradient(180deg, #fffdfb 0%, #f7efe9 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-4px) !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), 0 0 20px rgba(243, 212, 155, 0.25);
+      z-index: 20;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: vinylSpin 6s linear infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #110612;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #471b4b;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen relative selection:bg-rosegold-500 selection:text-white">
+
+  <!-- Background Starlight & Floating Hearts Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl glass-card border border-champagne-300/45 text-xs sm:text-sm text-champagne-100 shadow-2xl text-center max-w-sm">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Top Bar: Vinyl Music Player -->
+  <header class="relative z-20 max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-3">
+    <button id="musicToggleBtn" type="button"
+      class="glass-card px-3 py-2 rounded-2xl flex items-center gap-2.5 text-left hover:border-champagne-300/50 transition active:scale-[0.98]">
+      <div id="vinylDisc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-plum-950 via-rosegold-600 to-champagne-300 border border-champagne-200/50 flex items-center justify-center text-xs font-bold text-white shadow">
+        <span id="musicPlayStateIcon">▶</span>
+      </div>
+      <div class="leading-tight">
+        <div id="musicLabel" class="text-xs font-semibold text-champagne-200">Putar Musik</div>
+        <div id="musicSubLabel" class="text-[10px] text-rosegold-200/75 truncate max-w-[140px] sm:max-w-[200px]">Kotak Musik Ulang Tahun</div>
+      </div>
+    </button>
+    <div id="ytPlayerHost" class="hidden pointer-events-none" aria-hidden="true"></div>
+  </header>
+
+  <main class="relative z-10 max-w-3xl mx-auto px-4 pt-3 pb-14">
+    <!-- STEP 0: CLOSED HARDCOVER BOOK & SECRET KEY GATEKEEPER -->
+    <section id="stepGatekeeper" class="transition-all duration-700 flex flex-col items-center text-center">
+      <div id="gateCard" class="leather-cover w-full max-w-md rounded-r-3xl rounded-l-xl p-7 sm:p-9 border-2 border-champagne-300/45 relative overflow-hidden">
+        <div class="absolute top-0 bottom-0 left-0 w-4 sm:w-5 bg-gradient-to-r from-black/55 via-rose-950/40 to-champagne-300/20 border-r border-champagne-300/30"></div>
+        <div class="absolute top-0 right-7 w-6 h-14 bg-gradient-to-b from-champagne-300 to-champagne-500 shadow-md rounded-b-sm flex items-end justify-center pb-1.5">
+          <span class="text-[9px] text-plum-950 font-bold">*</span>
+        </div>
+
+        <div class="pl-2">
+          <div id="keyEmblem" class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-champagne-300/25 to-rosegold-500/20 border border-champagne-300/60 flex items-center justify-center shadow-[0_0_28px_rgba(243,212,155,0.28)]">
+            <svg class="w-8 h-8 text-champagne-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+            </svg>
+          </div>
+
+          <span class="text-[11px] uppercase tracking-[0.26em] text-champagne-300 font-medium select-none">Buku Kenangan Ulang Tahun</span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-gradient-rosegold mt-1.5 mb-1.5">
+            Untuk <span class="js-her-name">Nisrina</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-rosegold-200/85 mb-6 leading-relaxed">
+            Sampul buku ini terkunci rahasia kecil kita. Jawab dulu pertanyaannya untuk membuka lembar pertama.
+          </p>
+
+          <form id="gatekeeperForm" class="space-y-4 text-left">
+            <div class="p-4 rounded-2xl bg-black/35 border border-champagne-300/30">
+              <label for="gateAnswerInput" id="displayQuizQuestion" class="block text-sm font-medium text-champagne-200 mb-2.5">
+                Apa panggilan kesukaan aku?
+              </label>
+              <input id="gateAnswerInput" type="text" autocomplete="off" placeholder="Ketik jawabanmu di sini..."
+                class="w-full px-4 py-3 rounded-xl bg-plum-950/90 border border-champagne-300/35 text-sm text-white placeholder-rosegold-300/45 focus:outline-none focus:border-champagne-300 transition" />
+            </div>
+
+            <p id="gateFeedback" class="hidden text-xs text-center text-champagne-200 bg-rose-950/75 border border-champagne-300/35 rounded-xl py-2.5 px-3">
+              Eits, kurang tepat nih. Coba diingat-ingat lagi.
+            </p>
+
+            <button type="submit"
+              class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-champagne-400 via-rosegold-300 to-champagne-300 text-plum-950 font-semibold text-sm shadow-lg shadow-black/40 hover:brightness-110 transition active:scale-[0.98] flex items-center justify-center gap-2">
+              <span>Buka Gembok &amp; Halaman Buku</span>
+            </button>
+
+            <div class="text-center pt-1">
+              <button id="gateHintBtn" type="button" class="text-[11px] text-champagne-200/75 hover:text-champagne-100 underline underline-offset-4">
+                Butuh petunjuk kecil?
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: Interactive Envelope Entrance -->
+    <section id="stepEnvelope" class="hidden opacity-0 transition-all duration-700 flex-col items-center text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-champagne-300/90 mb-3">Gembok Terbuka • Selamat Ulang Tahun</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-gradient-rosegold leading-tight mb-3">
+        Happy Birthday,<br />
+        <span id="displayHerNameHero" class="italic">Nisrina</span>
+      </h1>
+      <p class="text-sm sm:text-base text-rosegold-200/80 max-w-md mb-8 leading-relaxed">
+        Ada amplop pembuka di dalam buku ini. Ketuk segel hati untuk mulai membolak-balik halaman kenangan.
+      </p>
+
+      <div id="envelopeContainer" class="envelope-wrapper w-full max-w-xs sm:max-w-sm cursor-pointer group select-none" role="button" tabindex="0" aria-label="Buka Amplop Surat">
+        <div class="relative w-full h-52 sm:h-60 rounded-2xl bg-gradient-to-br from-plum-800 to-plum-950 border border-champagne-300/35 shadow-[0_25px_60px_rgba(0,0,0,0.65)] overflow-hidden flex items-end justify-center p-5 transition-transform duration-300 group-hover:scale-[1.02]">
+          <div id="innerCardPeek" class="absolute inset-x-4 bottom-3 h-40 rounded-xl bg-[#fff8f6] text-plum-950 p-4 shadow-md transition-transform duration-700 flex flex-col items-center justify-center">
+            <span class="text-xs uppercase tracking-widest text-rosegold-600 font-semibold">Untuk <span class="js-nickname">Sayang</span></span>
+            <p class="font-serif text-xl font-semibold mt-1 text-plum-900">Dengan Sepenuh Hati</p>
+          </div>
+
+          <div class="absolute inset-0 pointer-events-none z-10">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="none" class="w-full h-full">
+              <polygon points="0,0 200,130 0,240" fill="#2a102d" opacity="0.96" />
+              <polygon points="400,0 200,130 400,240" fill="#250e28" opacity="0.96" />
+              <polygon points="0,240 200,115 400,240" fill="#36163a" />
+              <line x1="0" y1="240" x2="200" y2="115" stroke="rgba(243,212,155,0.28)" stroke-width="1.5" />
+              <line x1="400" y1="240" x2="200" y2="115" stroke="rgba(243,212,155,0.28)" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-32 sm:h-36 z-20 pointer-events-none">
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none" class="w-full h-full drop-shadow-lg">
+              <polygon points="0,0 400,0 200,135" fill="#421a46" />
+              <polyline points="0,0 200,135 400,0" fill="none" stroke="rgba(243,212,155,0.42)" stroke-width="2" />
+            </svg>
+          </div>
+
+          <div id="waxSeal" class="relative z-30 mb-14 sm:mb-16 w-14 h-14 rounded-full bg-gradient-to-br from-champagne-400 to-rosegold-600 shadow-[0_6px_20px_rgba(209,115,102,0.65)] border-2 border-champagne-200/80 flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+            <svg class="w-7 h-7 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-champagne-200/85 animate-pulse">Ketuk segel hati untuk membuka halaman buku</p>
+      </div>
+    </section>
+
+    <!-- STEP 2: Open Scrapbook Memory Book (5 Interactive Pages + Bookmark Tabs) -->
+    <div id="mainExperience" class="hidden opacity-0 transition-opacity duration-700 w-full">
+
+      <!-- Top Bookmark Index Tabs -->
+      <nav aria-label="Daftar Halaman Buku" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3 no-scrollbar">
+        <button type="button" data-book-page="0" class="book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition">
+          1. Surat &amp; Waktu
+        </button>
+        <button type="button" data-book-page="1" class="book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition">
+          2. Polaroid
+        </button>
+        <button type="button" data-book-page="2" class="book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition">
+          3. Kue &amp; Wish
+        </button>
+        <button type="button" data-book-page="3" class="book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition">
+          4. Open When
+        </button>
+        <button type="button" data-book-page="4" class="book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition">
+          5. Alasan Sayang
+        </button>
+      </nav>
+
+      <!-- Open Book Spread Wrapper -->
+      <div id="bookPageFrame" class="scrapbook-page animate-page-turn rounded-3xl p-5 sm:p-8 relative overflow-hidden border border-champagne-300/50">
+        <div class="book-spine-crease pointer-events-none absolute top-0 bottom-0 left-3 sm:left-5 w-4"></div>
+
+        <!-- Book Page Header & Page Number -->
+        <div class="pl-3 sm:pl-5 flex items-center justify-between border-b border-plum-900/15 pb-3 mb-6">
+          <div class="text-xs font-medium text-rosegold-600 flex items-center gap-1.5">
+            <span id="bookChapterLabel">Halaman 1 • Surat Cinta &amp; Perjalanan Waktu</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="letterPageIndicator" class="text-[11px] font-medium text-plum-900/70">1 / 3</span>
+            <span id="bookPageCounter" class="text-xs font-semibold px-3 py-1 rounded-full bg-plum-900/10 text-plum-900">
+              Hal. 1 / 5
+            </span>
+          </div>
+        </div>
+
+        <!-- PAGE 1: Love Letter + Live Together Counter -->
+        <div id="bookPage0" class="book-page-panel pl-3 sm:pl-5 space-y-7">
+          <section class="rounded-2xl bg-white/65 border border-plum-900/10 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-600 font-semibold">Surat Untukmu</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum-950">
+                  Selamat Ulang Tahun, <span class="js-nickname">Sayang</span>
+                </h2>
+              </div>
+              <button id="replayTypewriterBtn" type="button" title="Ulangi Efek Ketik"
+                class="px-2.5 py-1 rounded-lg bg-plum-900/10 hover:bg-plum-900/20 text-[11px] font-medium text-plum-900 transition">
+                Ketik Ulang
+              </button>
+            </div>
+
+            <div class="min-h-[150px] py-2">
+              <p id="letterText" class="text-sm sm:text-base text-plum-950/90 leading-relaxed whitespace-pre-line font-sans"></p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-plum-900/10 flex flex-wrap items-center justify-between gap-2">
+              <span id="displaySenderName" class="font-handwriting text-2xl text-rosegold-600 font-semibold">— Azzaam Suami kamu :&gt;</span>
+              <div class="flex items-center gap-2">
+                <button id="skipTypewriterBtn" type="button"
+                  class="hidden px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-900 text-xs font-semibold hover:bg-amber-500/30 transition">
+                  Tampilkan Semua
+                </button>
+                <button id="prevLetterBtn" type="button"
+                  class="px-3 py-1.5 rounded-xl bg-plum-900/10 text-plum-900 text-xs font-semibold disabled:opacity-35 hover:bg-plum-900/20 transition">
+                  ← Sebelumnya
+                </button>
+                <button id="nextLetterBtn" type="button"
+                  class="px-3.5 py-1.5 rounded-xl bg-plum-900 text-champagne-200 text-xs font-semibold hover:bg-plum-800 transition">
+                  Lanjut →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Live Relationship Time Counter -->
+          <section class="rounded-2xl bg-gradient-to-br from-plum-900 to-plum-950 text-white p-5 sm:p-6 shadow-md border border-champagne-300/30 text-center">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-champagne-300 font-semibold">Setiap Detik Bersamamu</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gradient-rosegold mt-1">
+              Waktu yang Sudah Kita Lewati Bersama
+            </h3>
+            <p id="displayStartDateLabel" class="text-xs text-rosegold-200/80 mt-1 mb-4">
+              Terhitung sejak 27 Juni 2026
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+              <div class="p-2.5 sm:p-3 rounded-xl bg-white/10 border border-champagne-300/25">
+                <div id="countDays" class="font-serif text-xl sm:text-3xl font-bold text-champagne-200">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-rosegold-200/80 mt-0.5">Hari</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-white/10 border border-champagne-300/25">
+                <div id="countHours" class="font-serif text-xl sm:text-3xl font-bold text-champagne-200">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-rosegold-200/80 mt-0.5">Jam</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-white/10 border border-champagne-300/25">
+                <div id="countMinutes" class="font-serif text-xl sm:text-3xl font-bold text-champagne-200">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-rosegold-200/80 mt-0.5">Menit</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-white/10 border border-champagne-300/25">
+                <div id="countSeconds" class="font-serif text-xl sm:text-3xl font-bold text-champagne-200">00</div>
+                <div class="text-[10px] uppercase tracking-wider text-rosegold-200/80 mt-0.5">Detik</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- PAGE 2: Polaroid Memories Gallery -->
+        <div id="bookPage1" class="book-page-panel hidden pl-3 sm:pl-5 space-y-5">
+          <div class="text-center">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-600 font-semibold">Lembar Kenangan</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum-950">Galeri Polaroid Kita</h2>
+            <p class="text-xs text-plum-900/75 mt-1">Ketuk foto untuk memperbesar dan membaca catatan momennya.</p>
+          </div>
+          <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2"></div>
+        </div>
+
+        <!-- PAGE 3: Interactive Birthday Cake & WhatsApp Wish -->
+        <div id="bookPage2" class="book-page-panel hidden pl-3 sm:pl-5 space-y-6 text-center">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-600 font-semibold">Make A Wish</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum-950">Tiup Lilin Ulang Tahunmu</h2>
+          </div>
+
+          <div class="py-6 flex flex-col items-center justify-center">
+            <div id="candleTrigger" role="button" tabindex="0" aria-label="Tiup Lilin Ulang Tahun"
+              class="relative cursor-pointer select-none group pt-10">
+              <div id="candleFlame" class="candle-flame absolute top-1 left-1/2 w-5 h-8 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-yellow-100 transition-all duration-500"></div>
+              <div id="candleSmoke" class="hidden absolute top-2 left-1/2 w-4 h-4 rounded-full bg-stone-400/70 blur-[2px]"></div>
+
+              <div class="w-3.5 h-12 mx-auto rounded-t-md bg-gradient-to-b from-rose-200 via-pink-400 to-rose-500 border border-rose-600/30 shadow"></div>
+
+              <div class="w-40 h-14 mx-auto -mt-0.5 rounded-t-2xl bg-gradient-to-b from-[#fff7f5] to-[#f4d5ce] border-b-4 border-rosegold-400/60 shadow-md relative flex items-center justify-center">
+                <span class="font-handwriting text-lg text-rosegold-600 font-bold">Happy Birthday</span>
+              </div>
+
+              <div class="w-56 h-16 mx-auto rounded-t-xl rounded-b-2xl bg-gradient-to-b from-[#e89d91] to-[#c96b5e] shadow-lg border-t-4 border-champagne-200 flex items-center justify-center">
+                <span class="text-xs tracking-[0.22em] uppercase text-white/95 font-semibold js-nickname">Sayang</span>
+              </div>
+
+              <div class="w-64 h-3 mx-auto mt-1 rounded-full bg-gradient-to-r from-stone-300 via-white to-stone-300 shadow"></div>
+            </div>
+
+            <p id="cakeInstruction" class="mt-4 text-xs text-plum-900/80 animate-pulse">
+              Ketuk api lilin di atas kue untuk meniupnya.
+            </p>
+          </div>
+
+          <div id="wishSuccessBox" class="hidden max-w-md mx-auto p-5 rounded-2xl bg-white/80 border border-rosegold-400/40 shadow-sm space-y-3 text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-rosegold-600 uppercase tracking-wider">Lilin Sudah Ditiup</span>
+              <button id="relightBtn" type="button" class="text-[11px] text-plum-900/70 underline hover:text-plum-950">
+                Nyalakan Lagi
+              </button>
+            </div>
+            <label for="wishInputText" class="block text-xs font-medium text-plum-950">
+              Tulis 1 harapan / wishlist ulang tahunmu tahun ini biar aku tau:
+            </label>
+            <textarea id="wishInputText" rows="3" placeholder="Ketik harapan atau wishlist kamu di sini..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-plum-900/20 text-sm text-plum-950 placeholder-plum-900/40 focus:outline-none focus:border-rosegold-500"></textarea>
+            <button id="sendWishWaBtn" type="button"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold text-xs sm:text-sm shadow hover:brightness-110 transition">
+              Kirim Harapanku ke WhatsApp Kamu
+            </button>
+          </div>
+        </div>
+
+        <!-- PAGE 4: Open When Time Capsules -->
+        <div id="bookPage3" class="book-page-panel hidden pl-3 sm:pl-5 space-y-5">
+          <div class="text-center">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-600 font-semibold">Kapsul Waktu</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum-950">Amplop "Open When..."</h2>
+            <p class="text-xs text-plum-900/75 mt-1">Buka salah satu amplop di bawah ini sesuai suasana hatimu.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <button type="button" data-openwhen="kangen"
+              class="openwhen-card p-4 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-50 border border-rosegold-400/40 text-left hover:shadow-md transition active:scale-[0.99]">
+              <span class="text-[10px] uppercase tracking-widest text-rosegold-600 font-bold">Amplop #01</span>
+              <h3 class="font-serif text-xl font-bold text-plum-950 mt-0.5">Buka Saat Lagi Kangen</h3>
+              <p class="text-xs text-plum-900/75 mt-1">Ketuk untuk membuka pesan rindu</p>
+            </button>
+
+            <button type="button" data-openwhen="capek"
+              class="openwhen-card p-4 rounded-2xl bg-gradient-to-br from-amber-100/80 to-orange-50 border border-champagne-500/40 text-left hover:shadow-md transition active:scale-[0.99]">
+              <span class="text-[10px] uppercase tracking-widest text-amber-700 font-bold">Amplop #02</span>
+              <h3 class="font-serif text-xl font-bold text-plum-950 mt-0.5">Buka Saat Hari Terasa Berat</h3>
+              <p class="text-xs text-plum-900/75 mt-1">Ketuk saat butuh pelukan &amp; sandaran</p>
+            </button>
+
+            <button type="button" data-openwhen="berantem"
+              class="openwhen-card p-4 rounded-2xl bg-gradient-to-br from-purple-100/70 to-rose-50 border border-plum-700/30 text-left hover:shadow-md transition active:scale-[0.99]">
+              <span class="text-[10px] uppercase tracking-widest text-plum-800 font-bold">Amplop #03</span>
+              <h3 class="font-serif text-xl font-bold text-plum-950 mt-0.5">Buka Saat Lagi Salah Paham</h3>
+              <p class="text-xs text-plum-900/75 mt-1">Ketuk untuk pengingat bahwa kita satu tim</p>
+            </button>
+
+            <button type="button" data-openwhen="semangat"
+              class="openwhen-card p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-amber-50 border border-emerald-500/30 text-left hover:shadow-md transition active:scale-[0.99]">
+              <span class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold">Amplop #04</span>
+              <h3 class="font-serif text-xl font-bold text-plum-950 mt-0.5">Buka Saat Butuh Penyemangat</h3>
+              <p class="text-xs text-plum-900/75 mt-1">Ketuk untuk dorongan energi positif</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- PAGE 5: Reasons I Love You Deck -->
+        <div id="bookPage4" class="book-page-panel hidden pl-3 sm:pl-5 space-y-5">
+          <div class="text-center">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-rosegold-600 font-semibold">Dek Kartu Hati</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum-950 mb-2">Alasan Aku Sayang Kamu</h2>
+            <p class="text-xs text-plum-900/75">Ketuk kartu untuk membaca catatan kecil berikutnya.</p>
+          </div>
+
+          <div id="reasonCard" role="button" tabindex="0"
+            class="card-transition cursor-pointer select-none max-w-md mx-auto p-6 rounded-2xl bg-gradient-to-br from-plum-900 to-plum-950 text-white border border-champagne-300/40 shadow-lg hover:scale-[1.01]">
+            <div class="flex items-center justify-between text-[11px] text-champagne-300 mb-3">
+              <span>Catatan Kecil</span>
+              <span id="cardCounter">1 / 4</span>
+            </div>
+            <p id="reasonText" class="font-serif text-xl sm:text-2xl italic leading-relaxed text-rosegold-100 min-h-[72px] flex items-center justify-center">
+              "Karena kamu selalu sabar ngadepin ngambek dan ribetnya aku"
+            </p>
+            <p class="text-[11px] text-rosegold-200/75 mt-4">Ketuk kartu untuk melihat alasan berikutnya →</p>
+          </div>
+        </div>
+
+        <!-- Book Bottom Page Flip Controls -->
+        <div class="pl-3 sm:pl-5 mt-8 pt-4 border-t border-plum-900/15 flex items-center justify-between gap-3">
+          <button id="prevBookPageBtn" type="button"
+            class="px-4 py-2 rounded-xl bg-plum-900/10 hover:bg-plum-900/20 text-plum-950 text-xs font-semibold disabled:opacity-35 transition">
+            ← Halaman Sebelumnya
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <span class="book-dot w-2 h-2 rounded-full bg-rosegold-600"></span>
+            <span class="book-dot w-2 h-2 rounded-full bg-plum-900/25"></span>
+            <span class="book-dot w-2 h-2 rounded-full bg-plum-900/25"></span>
+            <span class="book-dot w-2 h-2 rounded-full bg-plum-900/25"></span>
+            <span class="book-dot w-2 h-2 rounded-full bg-plum-900/25"></span>
+          </div>
+
+          <button id="nextBookPageBtn" type="button"
+            class="px-4 py-2 rounded-xl bg-plum-950 hover:bg-plum-800 text-champagne-200 text-xs font-semibold disabled:opacity-35 transition">
+            Halaman Berikutnya →
+          </button>
+        </div>
+      </div>
+
+      <footer class="text-center pt-6 text-xs text-rosegold-200/60">
+        Dibuat khusus untuk <span class="js-her-name">Nisrina</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- MODAL 1: Open When Letter Modal -->
+  <div id="openWhenModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 border border-champagne-300/35 relative">
+      <button id="closeOpenWhenBtn" type="button" aria-label="Tutup Pesan"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm text-rosegold-100">
+        ✕
+      </button>
+      <span class="text-[11px] uppercase tracking-[0.2em] text-champagne-300 font-semibold">Pesan Rahasia</span>
+      <h3 id="openWhenTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-gradient-rosegold mt-1 mb-4"></h3>
+      <p id="openWhenBody" class="text-sm sm:text-base text-rosegold-100/95 leading-relaxed whitespace-pre-line"></p>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Polaroid Lightbox Modal -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-champagne-300/35 relative">
+      <button id="closeLightboxBtn" type="button" aria-label="Tutup Foto"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 flex items-center justify-center text-sm text-white">
+        ✕
+      </button>
+      <div class="bg-[#fffdfb] p-3 pb-5 rounded-2xl shadow-2xl text-plum-950">
+        <div class="w-full max-h-[60vh] overflow-hidden rounded-xl bg-stone-200 flex items-center justify-center">
+          <img id="lightboxImg" src="" alt="Foto Kenangan" class="w-full max-h-[60vh] object-contain" />
+        </div>
+        <div class="mt-3 px-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <p id="lightboxCaption" class="font-handwriting text-2xl text-plum-950 font-semibold"></p>
+          <span id="lightboxDate" class="text-xs font-medium text-rosegold-600"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById("toastBanner");
+      const msgEl = document.getElementById("toastMessage");
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    }
+
+    function sendToWhatsApp(text) {
+      const rawWa = (appState.waNumber || "").replace(/[^0-9]/g, "");
+      let formattedWa = rawWa;
+      if (formattedWa.startsWith("0")) {
+        formattedWa = "62" + formattedWa.slice(1);
+      }
+      const encoded = encodeURIComponent(text);
+      const url = formattedWa
+        ? `https://wa.me/${formattedWa}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function extractYoutubeId(input) {
+      if (!input) return "";
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const match = trimmed.match(re);
+        if (match && match[1]) return match[1];
+      }
+      return "";
+    }
+
+    /**
+     * ============================================================================
+     * 1. FIXED PERSONALIZATION DATA FOR NISRINA
+     * ============================================================================
+     */
+    const defaultState = {
+      herName: "Nisrina",
+      nickname: "Sayang",
+      startDate: "2026-06-27",
+      waNumber: "089668238080",
+      quizQuestion: "Apa panggilan kesukaan aku?",
+      quizAnswer: "sayang",
+      customMessage: "Selamat ulang tahun cintaku, sayangku, gemeskuu. Semoga di umur kamu yang baru ini, kamu bisa wujudin semua mimpi-mimpi kamu, selalu sehat, selalu bahagia, dan tentunya selalu sayang aku, selalu cinta aku.\n\nMaafin aku yaa sayaang kalo aku suka ngambek, suka ribet, atau kadang bikin kamu kesel. Tapi bubb, satu hal yang harus kamu tau, aku selalu cinta kamu, selalu dan selamanya.\n\nMakasih banyak yaa bubb udah selalu sabar sama aku dan selalu ada di samping aku. Jangan pernah ngerasa sendirian karena aku bakal selalu jadi rumah paling nyaman buat kamu pulang. Sekali lagi, happy birthday cintaku!",
+      openWhenKangen: "Kangen aku yaa bubb? Samaaa, aku juga kangen banget sama kamu cintakuuu. Sabar sebentar yaa sayang, nanti pas kita ketemu aku peluk yang lama biar kangennya lunas hehe",
+      openWhenCapek: "Sini peluk dulu sayaang, aku tau hari ini pasti capek banget buat kamu, tapi aku bangga banget sama gemeskuu yang udah kuat bertahan sejauh ini. Kamu nggak harus selalu kelihatan kuat di depan aku kok bubb, kalau capek cerita aja ke aku yaa, aku selalu dengerin.",
+      openWhenBerantem: "Maafin aku yaa sayaang kalo kita lagi beda pendapat atau sikap aku bikin kamu kesel. Aku nggak pernah ada niat nyakitin hati kamu bubb. Sebesar apa pun ngambek atau ribetnya aku, rasa cinta aku ke kamu jauh lebih besar dari segalanya. Baikan yaa cintakuu",
+      openWhenSemangat: "Semangat terus yaa gemeskuu! Kamu itu hebat banget dan aku selalu percaya kamu bisa ngelewatin apa pun yang lagi kamu kerjain sekarang. Inget yaa bubb, apa pun hasilnya nanti, aku bakal selalu dukung dan bangga sama kamu!",
+      customReasonsText: "Karena kamu selalu sabar ngadepin ngambek dan ribetnya aku\nKarena senyum dan ketawa kamu selalu bikin hari aku jauh lebih tenang\nKarena bareng kamu rasanya selalu nyaman kayak pulang ke rumah sendiri\nKarena kamu selalu dengerin cerita-cerita aku tanpa pernah bosen",
+      senderName: "Azzaam Suami kamu :>",
+      songTitle: "SEMPURNA",
+      songArtist: "Andra & The Backbone",
+      youtubeUrl: "",
+      youtubeVideoId: ""
+    };
+
+    const embeddedDefaultPhotos = [
+      {
+        id: "default_photo_1",
+        dataUrl: "./AAAAAAAAAAAAAAAAAAAAA.jpeg",
+        caption: "Momen gemes kita bareng",
+        date: "27 Jun 2026"
+      },
+      {
+        id: "default_photo_2",
+        dataUrl: "./AAAAAAAAAAA.jpeg",
+        caption: "Senyum manis bubb bikin adem",
+        date: "27 Jun 2026"
+      },
+      {
+        id: "default_photo_3",
+        dataUrl: "./WhatsApp Image 2026-10-05 at 11.36.54.jpeg",
+        caption: "Selalu nyaman di samping kamu",
+        date: "05 Okt 2026"
+      },
+      {
+        id: "default_photo_4",
+        dataUrl: "./WhatsApp Image 2026-10-05 at 11.36.58.jpeg",
+        caption: "Pose peace favorit kita",
+        date: "05 Okt 2026"
+      },
+      {
+        id: "default_photo_5",
+        dataUrl: "./AAAAAA.jpeg",
+        caption: "Peluk erat buat cintaku",
+        date: "05 Okt 2026"
+      },
+      {
+        id: "default_photo_6",
+        dataUrl: "./AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.jpeg",
+        caption: "Selalu sayang kamu selamanya",
+        date: "05 Okt 2026"
+      }
+    ];
+
+    const appState = { ...defaultState };
+    const customPhotos = [...embeddedDefaultPhotos];
+
+    function loadPersonalization() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("yt")) {
+          appState.youtubeUrl = params.get("yt").trim();
+          appState.youtubeVideoId = extractYoutubeId(appState.youtubeUrl);
+        }
+      } catch (err) {
+        console.warn("Gagal membaca parameter URL:", err);
+      }
+
+      if (!appState.youtubeVideoId && appState.youtubeUrl) {
+        appState.youtubeVideoId = extractYoutubeId(appState.youtubeUrl);
+      }
+      if (appState.youtubeVideoId) {
+        musicSynth.setYoutubeVideo(appState.youtubeVideoId);
+      }
+
+      applyPersonalizationToUI();
+    }
+
+    function applyPersonalizationToUI() {
+      const displayName = appState.herName || "Nisrina";
+      const displayNick = appState.nickname || "Sayang";
+
+      document.title = `Selamat Ulang Tahun, ${displayName}`;
+      document.getElementById("displayHerNameHero").textContent = displayName;
+      document.getElementById("displayQuizQuestion").textContent = appState.quizQuestion;
+
+      document.querySelectorAll(".js-her-name").forEach(el => {
+        el.textContent = displayName;
+      });
+      document.querySelectorAll(".js-nickname").forEach(el => {
+        el.textContent = displayNick;
+      });
+
+      document.getElementById("displaySenderName").textContent = `— ${appState.senderName}`;
+
+      const dateLabel = document.getElementById("displayStartDateLabel");
+      if (appState.startDate) {
+        const parsed = new Date(appState.startDate + "T00:00:00");
+        if (!isNaN(parsed.getTime())) {
+          const formatted = parsed.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          dateLabel.textContent = `Terhitung sejak ${formatted}`;
+        }
+      }
+
+      updateMusicHeaderLabels();
+      renderPolaroidGallery();
+      renderReasonCard(0);
+    }
+
+    function updateMusicHeaderLabels() {
+      const titleEl = document.getElementById("musicLabel");
+      const subEl = document.getElementById("musicSubLabel");
+
+      if (appState.youtubeVideoId) {
+        titleEl.textContent = appState.songTitle || "Lagu YouTube";
+        subEl.textContent = appState.songArtist || "YouTube Music";
+      } else {
+        titleEl.textContent = musicSynth.isPlaying ? "Musik Aktif" : "Putar Musik";
+        subEl.textContent = "Kotak Musik Ulang Tahun";
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. HYBRID MUSIC PLAYER (YouTube Link Embed + Built-in MusicBox Synth)
+     * ============================================================================
+     */
+    class MusicBoxSynth {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timerId = null;
+        this.noteIndex = 0;
+        this.youtubeVideoId = "";
+
+        this.melody = [
+          { f: 261.63, d: 0.75 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 1.0 }, { f: 261.63, d: 1.0 }, { f: 349.23, d: 1.0 }, { f: 329.63, d: 2.0 },
+          { f: 261.63, d: 0.75 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 1.0 }, { f: 261.63, d: 1.0 }, { f: 392.00, d: 1.0 }, { f: 349.23, d: 2.0 },
+          { f: 261.63, d: 0.75 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 1.0 }, { f: 440.00, d: 1.0 }, { f: 349.23, d: 1.0 }, { f: 329.63, d: 1.0 }, { f: 293.66, d: 2.0 },
+          { f: 466.16, d: 0.75 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 1.0 }, { f: 349.23, d: 1.0 }, { f: 392.00, d: 1.0 }, { f: 349.23, d: 2.5 }
+        ];
+      }
+
+      setYoutubeVideo(videoId) {
+        this.youtubeVideoId = videoId || "";
+        const host = document.getElementById("ytPlayerHost");
+        if (!host) return;
+        if (!this.youtubeVideoId) {
+          host.innerHTML = "";
+        }
+      }
+
+      renderYoutubeIframe(autoplay) {
+        const host = document.getElementById("ytPlayerHost");
+        if (!host || !this.youtubeVideoId) return;
+        const vid = this.youtubeVideoId;
+        const auto = autoplay ? 1 : 0;
+        const src = `https://www.youtube.com/embed/${encodeURIComponent(vid)}?autoplay=${auto}&loop=1&playlist=${encodeURIComponent(vid)}&controls=0&rel=0&playsinline=1`;
+        host.innerHTML = `<iframe id="ytMusicIframe" width="200" height="120" src="${src}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="border:0;"></iframe>`;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, durationSec) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.06, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.45);
+
+        osc1.connect(gain);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durationSec + 0.5);
+        osc2.stop(now + durationSec + 0.5);
+      }
+
+      start() {
+        try {
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.updateButtonUI(true);
+
+          if (this.youtubeVideoId) {
+            clearTimeout(this.timerId);
+            this.renderYoutubeIframe(true);
+          } else {
+            this.initContext();
+            this.scheduleNext();
+          }
+        } catch (e) {
+          console.warn("Audio tidak dapat dimulai:", e);
+        }
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying || this.youtubeVideoId) return;
+        const note = this.melody[this.noteIndex];
+        const tempoMs = 520;
+        const durationMs = note.d * tempoMs;
+
+        this.playTone(note.f, durationMs / 1000);
+        this.noteIndex = (this.noteIndex + 1) % this.melody.length;
+
+        const pauseAfterLoop = this.noteIndex === 0 ? 1200 : 0;
+        this.timerId = setTimeout(() => this.scheduleNext(), durationMs + pauseAfterLoop);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.timerId);
+        const host = document.getElementById("ytPlayerHost");
+        if (host) {
+          host.innerHTML = "";
+        }
+        this.updateButtonUI(false);
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+      }
+
+      updateButtonUI(playing) {
+        const vinyl = document.getElementById("vinylDisc");
+        const stateIcon = document.getElementById("musicPlayStateIcon");
+        if (playing) {
+          vinyl.classList.add("vinyl-spinning");
+          stateIcon.textContent = "❚❚";
+        } else {
+          vinyl.classList.remove("vinyl-spinning");
+          stateIcon.textContent = "▶";
+        }
+        updateMusicHeaderLabels();
+      }
+    }
+
+    const musicSynth = new MusicBoxSynth();
+
+    /**
+     * ============================================================================
+     * 3. FLOATING HEARTS & STARLIGHT CANVAS BACKGROUND
+     * ============================================================================
+     */
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+      const count = Math.min(36, Math.floor(window.innerWidth / 38));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 8 + 5,
+        speedY: Math.random() * 0.45 + 0.18,
+        driftX: (Math.random() - 0.5) * 0.35,
+        opacity: Math.random() * 0.28 + 0.08,
+        rotation: (Math.random() - 0.5) * 0.4,
+        isHeart: Math.random() > 0.35
+      }));
+    }
+
+    function drawHeart(x, y, size, opacity, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = "#eeb7ae";
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawStar(x, y, radius, opacity) {
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = "#f3d49b";
+      ctx.beginPath();
+      ctx.arc(x, y, radius * 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateBackground() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.y -= p.speedY;
+        p.x += p.driftX;
+        if (p.y < -25) {
+          p.y = canvas.height + 25;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.isHeart) {
+          drawHeart(p.x, p.y, p.size, p.opacity, p.rotation);
+        } else {
+          drawStar(p.x, p.y, p.size * 0.5, p.opacity);
+        }
+      }
+      requestAnimationFrame(animateBackground);
+    }
+
+    /**
+     * ============================================================================
+     * 4. TYPEWRITER LOVE LETTER ENGINE
+     * ============================================================================
+     */
+    function getLetterPages() {
+      const raw = (appState.customMessage || "").trim();
+      const chunks = raw
+        .split(/\n\s*\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      return chunks.length ? chunks : [raw];
+    }
+
+    let currentLetterPage = 0;
+    let typewriterTimer = null;
+    let isTyping = false;
+
+    function renderLetterPage(pageIndex, animate = true) {
+      const pages = getLetterPages();
+      currentLetterPage = Math.max(0, Math.min(pageIndex, pages.length - 1));
+      const fullText = pages[currentLetterPage];
+      const textEl = document.getElementById("letterText");
+      const indicatorEl = document.getElementById("letterPageIndicator");
+      const prevBtn = document.getElementById("prevLetterBtn");
+      const nextBtn = document.getElementById("nextLetterBtn");
+      const skipBtn = document.getElementById("skipTypewriterBtn");
+
+      clearTimeout(typewriterTimer);
+      indicatorEl.textContent = `${currentLetterPage + 1} / ${pages.length}`;
+      prevBtn.disabled = currentLetterPage === 0;
+      nextBtn.disabled = currentLetterPage === pages.length - 1;
+
+      if (!animate) {
+        isTyping = false;
+        textEl.textContent = fullText;
+        skipBtn.classList.add("hidden");
+        return;
+      }
+
+      isTyping = true;
+      textEl.textContent = "";
+      skipBtn.classList.remove("hidden");
+
+      let charIdx = 0;
+      function typeNextChar() {
+        if (!isTyping) return;
+        if (charIdx < fullText.length) {
+          textEl.textContent += fullText.charAt(charIdx);
+          charIdx++;
+          const currentChar = fullText.charAt(charIdx - 1);
+          const delay = /[.!?]/.test(currentChar) ? 95 : currentChar === "\n" ? 70 : 24;
+          typewriterTimer = setTimeout(typeNextChar, delay);
+        } else {
+          isTyping = false;
+          skipBtn.classList.add("hidden");
+        }
+      }
+      typeNextChar();
+    }
+
+    /**
+     * ============================================================================
+     * 5. LIVE RELATIONSHIP TIME COUNTER
+     * ============================================================================
+     */
+    function updateRelationshipCounter() {
+      const daysEl = document.getElementById("countDays");
+      const hoursEl = document.getElementById("countHours");
+      const minsEl = document.getElementById("countMinutes");
+      const secsEl = document.getElementById("countSeconds");
+
+      if (!appState.startDate) return;
+      const start = new Date(appState.startDate + "T00:00:00");
+      if (isNaN(start.getTime())) return;
+
+      const now = new Date();
+      const diffMs = Math.max(0, now - start);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = days.toLocaleString("id-ID");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minsEl.textContent = String(minutes).padStart(2, "0");
+      secsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    /**
+     * ============================================================================
+     * 6. POLAROID GALLERY
+     * ============================================================================
+     */
+    const tiltAngles = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-1", "-rotate-3", "rotate-3"];
+
+    function openPhotoLightbox(photo) {
+      const modal = document.getElementById("photoLightboxModal");
+      document.getElementById("lightboxImg").src = photo.dataUrl;
+      document.getElementById("lightboxCaption").textContent = photo.caption || "";
+      document.getElementById("lightboxDate").textContent = photo.date || "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderPolaroidGallery() {
+      const grid = document.getElementById("polaroidGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      customPhotos.forEach((photo, idx) => {
+        const tilt = tiltAngles[idx % tiltAngles.length];
+        const card = document.createElement("article");
+        card.className = `polaroid-card ${tilt} p-3 pb-4 rounded-xl cursor-pointer select-none relative`;
+        card.innerHTML = `
+          <div class="washi-tape w-20 h-4 rounded-sm mx-auto -mt-5 mb-2.5 rotate-1"></div>
+          <div class="w-full h-52 sm:h-56 overflow-hidden rounded-lg bg-stone-200 flex items-center justify-center">
+            <img src="${photo.dataUrl}" alt="${(photo.caption || "Kenangan").replace(/"/g, "&quot;")}"
+              class="w-full h-full object-cover" loading="lazy"
+              onerror="this.parentElement.innerHTML='<span class=\\'text-xs text-stone-500 px-3 text-center\\'>Pastikan file ${photo.dataUrl.replace('./','')} berada di folder yang sama dengan file HTML ini.</span>'" />
+          </div>
+          <div class="mt-3 px-1 flex items-end justify-between gap-2 text-plum-950">
+            <p class="font-handwriting text-xl leading-snug font-semibold">${photo.caption || ""}</p>
+            <span class="text-[11px] font-medium text-rosegold-600 shrink-0">${photo.date || ""}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openPhotoLightbox(photo));
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 7. "OPEN WHEN..." TIME CAPSULES
+     * ============================================================================
+     */
+    function getOpenWhenLetters() {
+      return {
+        kangen: {
+          title: "Saat Kamu Lagi Kangen",
+          body: appState.openWhenKangen
+        },
+        capek: {
+          title: "Saat Hari Terasa Berat",
+          body: appState.openWhenCapek
+        },
+        berantem: {
+          title: "Saat Kita Lagi Salah Paham",
+          body: appState.openWhenBerantem
+        },
+        semangat: {
+          title: "Saat Kamu Butuh Penyemangat",
+          body: appState.openWhenSemangat
+        }
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 8. "REASONS I LOVE YOU" INTERACTIVE CARD DECK
+     * ============================================================================
+     */
+    function getReasonsList() {
+      const raw = (appState.customReasonsText || "").trim();
+      if (!raw) return [];
+      return raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    }
+
+    let currentReasonIdx = 0;
+
+    function renderReasonCard(index) {
+      const list = getReasonsList();
+      const counterEl = document.getElementById("cardCounter");
+      const textEl = document.getElementById("reasonText");
+      if (!counterEl || !textEl || !list.length) return;
+
+      currentReasonIdx = ((index % list.length) + list.length) % list.length;
+      const cardEl = document.getElementById("reasonCard");
+      cardEl.style.opacity = "0.25";
+      cardEl.style.transform = "translateY(6px) scale(0.98)";
+
+      setTimeout(() => {
+        counterEl.textContent = `${currentReasonIdx + 1} / ${list.length}`;
+        textEl.textContent = `"${list[currentReasonIdx]}"`;
+        cardEl.style.opacity = "1";
+        cardEl.style.transform = "translateY(0) scale(1)";
+      }, 150);
+    }
+
+    /**
+     * ============================================================================
+     * 9. SCRAPBOOK BOOK PAGE NAVIGATION & INITIALIZATION
+     * ============================================================================
+     */
+    const bookPageMeta = [
+      { label: "Halaman 1 • Surat Cinta & Perjalanan Waktu", counter: "Hal. 1 / 5" },
+      { label: "Halaman 2 • Galeri Kenangan Polaroid", counter: "Hal. 2 / 5" },
+      { label: "Halaman 3 • Kue Ulang Tahun & Harapan", counter: "Hal. 3 / 5" },
+      { label: "Halaman 4 • Kapsul Waktu Open When...", counter: "Hal. 4 / 5" },
+      { label: "Halaman 5 • Alasan Aku Sayang Kamu", counter: "Hal. 5 / 5" }
+    ];
+    let currentBookPage = 0;
+
+    function goToBookPage(pageIdx) {
+      const total = bookPageMeta.length;
+      currentBookPage = Math.max(0, Math.min(pageIdx, total - 1));
+
+      document.querySelectorAll(".book-page-panel").forEach((panel, idx) => {
+        if (idx === currentBookPage) {
+          panel.classList.remove("hidden");
+        } else {
+          panel.classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll(".book-tab").forEach((tab, idx) => {
+        if (idx === currentBookPage) {
+          tab.className = "book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition bg-[#fbf3e6] text-plum-950 shadow";
+        } else {
+          tab.className = "book-tab shrink-0 px-3 py-1.5 rounded-t-xl text-xs font-semibold transition bg-plum-900/70 text-rosegold-200/80 hover:bg-plum-800/80";
+        }
+      });
+
+      document.querySelectorAll(".book-dot").forEach((dot, idx) => {
+        if (idx === currentBookPage) {
+          dot.className = "book-dot w-4 h-2 rounded-full bg-rosegold-600 transition-all";
+        } else {
+          dot.className = "book-dot w-2 h-2 rounded-full bg-plum-900/25 transition-all";
+        }
+      });
+
+      const meta = bookPageMeta[currentBookPage];
+      document.getElementById("bookChapterLabel").textContent = meta.label;
+      document.getElementById("bookPageCounter").textContent = meta.counter;
+
+      const letterInd = document.getElementById("letterPageIndicator");
+      if (letterInd) {
+        letterInd.classList.toggle("hidden", currentBookPage !== 0);
+      }
+
+      document.getElementById("prevBookPageBtn").disabled = currentBookPage === 0;
+      document.getElementById("nextBookPageBtn").disabled = currentBookPage === total - 1;
+
+      const frame = document.getElementById("bookPageFrame");
+      frame.classList.remove("animate-page-turn");
+      void frame.offsetWidth;
+      frame.classList.add("animate-page-turn");
+
+      if (currentBookPage === 0) {
+        renderLetterPage(currentLetterPage, true);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      resizeCanvas();
+      createParticles();
+      animateBackground();
+
+      loadPersonalization();
+      updateRelationshipCounter();
+      setInterval(updateRelationshipCounter, 1000);
+
+      document.querySelectorAll(".book-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const idx = parseInt(tab.getAttribute("data-book-page"), 10);
+          if (!isNaN(idx)) goToBookPage(idx);
+        });
+      });
+
+      document.getElementById("prevBookPageBtn").addEventListener("click", () => {
+        goToBookPage(currentBookPage - 1);
+      });
+
+      document.getElementById("nextBookPageBtn").addEventListener("click", () => {
+        goToBookPage(currentBookPage + 1);
+      });
+
+      document.getElementById("musicToggleBtn").addEventListener("click", () => {
+        musicSynth.toggle();
+      });
+
+      // Secret Key Gatekeeper Form
+      const gateForm = document.getElementById("gatekeeperForm");
+      const gateInput = document.getElementById("gateAnswerInput");
+      const gateFeedback = document.getElementById("gateFeedback");
+      const gateCard = document.getElementById("gateCard");
+
+      document.getElementById("gateHintBtn").addEventListener("click", () => {
+        const expected = (appState.quizAnswer || "").trim();
+        const firstLetter = expected.charAt(0).toUpperCase();
+        showToast(`Petunjuk: diawali huruf "${firstLetter}" (${expected.length} karakter).`);
+      });
+
+      gateForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const userAns = gateInput.value.trim().toLowerCase();
+        const expected = (appState.quizAnswer || "").trim().toLowerCase();
+
+        if (!expected || userAns === expected) {
+          gateFeedback.classList.add("hidden");
+          const keyEmblem = document.getElementById("keyEmblem");
+          keyEmblem.classList.add("animate-unlock");
+
+          if (!musicSynth.isPlaying) {
+            musicSynth.start();
+          }
+
+          if (typeof confetti === "function") {
+            confetti({
+              particleCount: 65,
+              spread: 65,
+              origin: { y: 0.6 },
+              colors: ["#f7d6d0", "#e29589", "#f3d49b", "#ffffff"]
+            });
+          }
+
+          setTimeout(() => {
+            const stepGate = document.getElementById("stepGatekeeper");
+            const stepEnv = document.getElementById("stepEnvelope");
+            stepGate.classList.add("hidden");
+            stepEnv.classList.remove("hidden");
+            requestAnimationFrame(() => {
+              stepEnv.classList.remove("opacity-0");
+            });
+          }, 550);
+        } else {
+          gateFeedback.classList.remove("hidden");
+          gateCard.classList.remove("animate-shake");
+          void gateCard.offsetWidth;
+          gateCard.classList.add("animate-shake");
+          gateInput.focus();
+        }
+      });
+
+      // Envelope Opening Logic -> Opens Book at Page 1
+      const envelopeEl = document.getElementById("envelopeContainer");
+      let envelopeOpened = false;
+
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+
+        envelopeEl.classList.add("envelope-open");
+        document.getElementById("waxSeal").style.opacity = "0";
+        document.getElementById("innerCardPeek").style.transform = "translateY(-28px)";
+
+        if (!musicSynth.isPlaying) {
+          musicSynth.start();
+        }
+
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 90,
+            spread: 75,
+            origin: { y: 0.65 },
+            colors: ["#f7d6d0", "#e29589", "#f3d49b", "#ffffff"]
+          });
+        }
+
+        setTimeout(() => {
+          const stepEnv = document.getElementById("stepEnvelope");
+          const mainExp = document.getElementById("mainExperience");
+          stepEnv.classList.add("opacity-0");
+          setTimeout(() => {
+            stepEnv.classList.add("hidden");
+            mainExp.classList.remove("hidden");
+            requestAnimationFrame(() => {
+              mainExp.classList.remove("opacity-0");
+            });
+            goToBookPage(0);
+          }, 450);
+        }, 850);
+      }
+
+      envelopeEl.addEventListener("click", openEnvelope);
+      envelopeEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      // Letter Controls
+      document.getElementById("prevLetterBtn").addEventListener("click", () => {
+        renderLetterPage(currentLetterPage - 1, true);
+      });
+      document.getElementById("nextLetterBtn").addEventListener("click", () => {
+        renderLetterPage(currentLetterPage + 1, true);
+      });
+      document.getElementById("replayTypewriterBtn").addEventListener("click", () => {
+        renderLetterPage(currentLetterPage, true);
+      });
+      document.getElementById("skipTypewriterBtn").addEventListener("click", () => {
+        renderLetterPage(currentLetterPage, false);
+      });
+
+      // Polaroid Lightbox Close
+      const lightboxModal = document.getElementById("photoLightboxModal");
+      document.getElementById("closeLightboxBtn").addEventListener("click", () => {
+        lightboxModal.classList.add("hidden");
+        lightboxModal.classList.remove("flex");
+      });
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) {
+          lightboxModal.classList.add("hidden");
+          lightboxModal.classList.remove("flex");
+        }
+      });
+
+      // Birthday Candle Blow Out Logic
+      const candleTrigger = document.getElementById("candleTrigger");
+      const candleFlame = document.getElementById("candleFlame");
+      const candleSmoke = document.getElementById("candleSmoke");
+      const cakeInstruction = document.getElementById("cakeInstruction");
+      const wishSuccessBox = document.getElementById("wishSuccessBox");
+      let candleBlown = false;
+
+      function blowOutCandle() {
+        if (candleBlown) return;
+        candleBlown = true;
+
+        candleFlame.style.opacity = "0";
+        candleFlame.style.transform = "translateX(-50%) scale(0.2)";
+
+        candleSmoke.classList.remove("hidden", "smoke-puff");
+        void candleSmoke.offsetWidth;
+        candleSmoke.classList.add("smoke-puff");
+
+        cakeInstruction.textContent = "Lilin sudah padam. Tuliskan harapanmu di bawah ini.";
+        wishSuccessBox.classList.remove("hidden");
+
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 110,
+            spread: 85,
+            origin: { y: 0.6 }
+          });
+        }
+      }
+
+      candleTrigger.addEventListener("click", blowOutCandle);
+      candleTrigger.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          blowOutCandle();
+        }
+      });
+
+      document.getElementById("relightBtn").addEventListener("click", () => {
+        candleBlown = false;
+        candleFlame.style.opacity = "1";
+        candleFlame.style.transform = "translateX(-50%) scale(1)";
+        cakeInstruction.textContent = "Ketuk api lilin di atas kue untuk meniupnya.";
+        wishSuccessBox.classList.add("hidden");
+      });
+
+      document.getElementById("sendWishWaBtn").addEventListener("click", () => {
+        const wishVal = document.getElementById("wishInputText").value.trim();
+        if (!wishVal) {
+          showToast("Tulis dulu harapan ulang tahunmu ya.");
+          return;
+        }
+        const nick = appState.nickname || appState.herName || "aku";
+        const msg = `Selamat ulang tahun untuk ${nick}. Di hari spesial ini, harapanku / wishlist aku adalah:\n\n"${wishVal}"`;
+        sendToWhatsApp(msg);
+      });
+
+      // Open When Modal Logic
+      const openWhenModal = document.getElementById("openWhenModal");
+      document.querySelectorAll(".openwhen-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-openwhen");
+          const letters = getOpenWhenLetters();
+          const data = letters[key];
+          if (!data) return;
+          document.getElementById("openWhenTitle").textContent = data.title;
+          document.getElementById("openWhenBody").textContent = data.body;
+          openWhenModal.classList.remove("hidden");
+          openWhenModal.classList.add("flex");
+        });
+      });
+
+      document.getElementById("closeOpenWhenBtn").addEventListener("click", () => {
+        openWhenModal.classList.add("hidden");
+        openWhenModal.classList.remove("flex");
+      });
+      openWhenModal.addEventListener("click", (e) => {
+        if (e.target === openWhenModal) {
+          openWhenModal.classList.add("hidden");
+          openWhenModal.classList.remove("flex");
+        }
+      });
+
+      // Reasons I Love You Card Deck Click Handler
+      const reasonCard = document.getElementById("reasonCard");
+      if (reasonCard) {
+        reasonCard.addEventListener("click", () => {
+          renderReasonCard(currentReasonIdx + 1);
+        });
+        reasonCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            renderReasonCard(currentReasonIdx + 1);
+          }
+        });
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      createParticles();
+    });
+  </script>
+</body>
+</html>
